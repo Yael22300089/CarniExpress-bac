@@ -1919,6 +1919,95 @@ code {
   flex-shrink: 0;
 }
 
+.map-info {
+  flex: 1;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.map-info strong {
+  color: var(--ink);
+  font-size: 0.87rem;
+}
+
+.map-info span {
+  font-size: 0.78rem;
+}
+
+.map-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.field-hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.field-hint-error {
+  color: var(--brand);
+}
+
+.checkout-note {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 10px 12px;
+  line-height: 1.5;
+}
+
+.checkout-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 14px;
+}
+
+.checkout-item {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.82rem;
+}
+
+.checkout-item img {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.checkout-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.checkout-item strong {
+  font-size: 0.83rem;
+}
+
+.checkout-item div span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.checkout-item > span {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 /* ============================================================
    Pedidos y línea de tiempo (Sprint 5)
    ============================================================ */

@@ -5,6 +5,7 @@ import { useAuth } from './context/AuthContext'
 import { rutaInicio } from './lib/roles'
 import { Carrito } from './pages/Carrito'
 import { Catalogo } from './pages/Catalogo'
+import { Checkout } from './pages/Checkout'
 import { Login } from './pages/Login'
 import { NoEncontrada } from './pages/NoEncontrada'
 import { Perfil } from './pages/Perfil'
@@ -53,11 +54,7 @@ export default function App() {
           path="/checkout"
           element={
             <RutaProtegida roles={['CLIENTE']}>
-              <Placeholder
-                titulo="Confirmar pedido"
-                descripcion="Aquí capturarás tu ubicación, teléfono y método de pago para enviar el pedido."
-                sprint="Sprint 4"
-              />
+              <Checkout />
             </RutaProtegida>
           }
         />
