@@ -3,6 +3,7 @@ import { Layout } from './components/Layout'
 import { RutaProtegida } from './components/RutaProtegida'
 import { useAuth } from './context/AuthContext'
 import { rutaInicio } from './lib/roles'
+import { Catalogo } from './pages/Catalogo'
 import { Login } from './pages/Login'
 import { NoEncontrada } from './pages/NoEncontrada'
 import { Perfil } from './pages/Perfil'
@@ -33,11 +34,7 @@ export default function App() {
           path="/catalogo"
           element={
             <RutaProtegida roles={['CLIENTE']}>
-              <Placeholder
-                titulo="Catálogo de cortes"
-                descripcion="Aquí podrás explorar los cortes por categoría, buscar por nombre y ver el detalle de cada producto."
-                sprint="Sprint 2"
-              />
+              <Catalogo />
             </RutaProtegida>
           }
         />
