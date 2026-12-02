@@ -1,12 +1,18 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 .vs/
 bin/
 obj/
 *.user
 *.suo
 =======
+=======
+>>>>>>> respaldo-backend-hu28
 bin/
 obj/
 appsettings.Development.json
 .env
+<<<<<<< HEAD
 >>>>>>> 352c8e8 (actualizacion de todo el back)
+=======
+>>>>>>> respaldo-backend-hu28
