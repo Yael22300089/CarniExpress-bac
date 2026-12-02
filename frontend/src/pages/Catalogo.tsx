@@ -12,6 +12,7 @@ import {
   X
 } from 'lucide-react'
 import { CargandoBloque } from '../components/CargandoPantalla'
+import { useCart } from '../context/CartContext'
 import { useToast } from '../context/ToastContext'
 import { ApiError, api } from '../lib/api'
 import { formatearKg, formatearMoneda } from '../lib/format'
@@ -24,6 +25,7 @@ const pasoCantidad = 0.5
 
 export function Catalogo() {
   const { mostrarToast } = useToast()
+  const { fijarTotal } = useCart()
 
   const [productos, setProductos] = useState<Producto[]>([])
   const [cargando, setCargando] = useState(true)
@@ -107,7 +109,8 @@ export function Catalogo() {
     if (agregando) return
     setAgregando(true)
     try {
-      await api.agregarAlCarrito(producto.id, kilos)
+      const respuesta = await api.agregarAlCarrito(producto.id, kilos)
+      fijarTotal(respuesta.carrito.totalProductos)
       mostrarToast(
         `${kilos === 1 ? '1 kg' : `${kilos} kg`} de ${producto.nombre} agregado al carrito.`,
         'exito'
