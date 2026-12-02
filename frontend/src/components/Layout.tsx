@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { useCart } from '../context/CartContext'
 import { etiquetaRol, rutaInicio } from '../lib/roles'
 import type { Rol } from '../types'
 
@@ -43,6 +44,7 @@ function navegacion(rol: Rol): ItemNav[] {
 
 export function Layout() {
   const { usuario, logout } = useAuth()
+  const { totalProductos } = useCart()
 
   if (!usuario) return null
 
@@ -67,6 +69,9 @@ export function Layout() {
                 className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
               >
                 {etiqueta}
+                {ruta === '/carrito' && totalProductos > 0 && (
+                  <span className="nav-badge">{totalProductos}</span>
+                )}
               </NavLink>
             ))}
           </nav>
@@ -106,6 +111,9 @@ export function Layout() {
           >
             <Icono size={21} />
             <span>{etiqueta}</span>
+            {ruta === '/carrito' && totalProductos > 0 && (
+              <span className="nav-badge">{totalProductos}</span>
+            )}
           </NavLink>
         ))}
       </nav>

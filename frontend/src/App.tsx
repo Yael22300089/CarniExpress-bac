@@ -3,6 +3,7 @@ import { Layout } from './components/Layout'
 import { RutaProtegida } from './components/RutaProtegida'
 import { useAuth } from './context/AuthContext'
 import { rutaInicio } from './lib/roles'
+import { Carrito } from './pages/Carrito'
 import { Catalogo } from './pages/Catalogo'
 import { Login } from './pages/Login'
 import { NoEncontrada } from './pages/NoEncontrada'
@@ -43,11 +44,7 @@ export default function App() {
           path="/carrito"
           element={
             <RutaProtegida roles={['CLIENTE']}>
-              <Placeholder
-                titulo="Tu carrito"
-                descripcion="Aquí podrás ajustar las cantidades por kilogramo, eliminar productos y revisar el total."
-                sprint="Sprint 3"
-              />
+              <Carrito />
             </RutaProtegida>
           }
         />

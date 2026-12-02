@@ -37,6 +37,7 @@ export interface CarritoItem {
   cantidadKg: number
   precioPorKg: number
   subtotal: number
+  imagenUrl?: string
 }
 
 export interface Carrito {

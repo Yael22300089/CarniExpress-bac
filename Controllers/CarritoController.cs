@@ -8,7 +8,7 @@ namespace CarniExpress.Auth.Controllers;
 [ApiController][Route("api/carrito")][Authorize(Roles="CLIENTE")]
 public class CarritoController(CarniDbContext db):ControllerBase {
  private int UsuarioId=>int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
- private async Task<object> Resumen(){var items=await db.CarritoItems.AsNoTracking().Where(x=>x.Carrito.UsuarioId==UsuarioId).Select(x=>new{x.ProductoId,x.Producto.Nombre,x.CantidadKg,x.PrecioPorKg}).ToListAsync();var productos=items.Select(x=>new{x.ProductoId,x.Nombre,x.CantidadKg,x.PrecioPorKg,Subtotal=decimal.Round(x.CantidadKg*x.PrecioPorKg,2,MidpointRounding.AwayFromZero)}).ToList();return new{productos,totalProductos=productos.Count,totalKg=productos.Sum(x=>x.CantidadKg),total=productos.Sum(x=>x.Subtotal)};}
+ private async Task<object> Resumen(){var items=await db.CarritoItems.AsNoTracking().Where(x=>x.Carrito.UsuarioId==UsuarioId).Select(x=>new{x.ProductoId,x.Producto.Nombre,x.Producto.ImagenUrl,x.CantidadKg,x.PrecioPorKg}).ToListAsync();var productos=items.Select(x=>new{x.ProductoId,x.Nombre,x.ImagenUrl,x.CantidadKg,x.PrecioPorKg,Subtotal=decimal.Round(x.CantidadKg*x.PrecioPorKg,2,MidpointRounding.AwayFromZero)}).ToList();return new{productos,totalProductos=productos.Count,totalKg=productos.Sum(x=>x.CantidadKg),total=productos.Sum(x=>x.Subtotal)};}
  [HttpGet] public async Task<IActionResult> Consultar()=>Ok(await Resumen());
  [HttpGet("indicador")] public async Task<IActionResult> Indicador()=>Ok(new{totalProductos=await db.CarritoItems.CountAsync(x=>x.Carrito.UsuarioId==UsuarioId)});
  [HttpPost("productos")] public async Task<IActionResult> Agregar([FromBody]AgregarCarritoRequest req){
