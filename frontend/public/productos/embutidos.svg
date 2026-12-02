@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Embutidos">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF1EC"/>
+      <stop offset="1" stop-color="#EFD8CB"/>
+    </linearGradient>
+    <linearGradient id="saus" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C0453B"/>
+      <stop offset="1" stop-color="#8F2422"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="150" cy="140" r="120" fill="#F5D9C8" opacity=".8"/>
+  <circle cx="670" cy="460" r="140" fill="#F5D9C8" opacity=".7"/>
+  <g transform="rotate(-24 400 300)">
+    <rect x="184" y="258" width="420" height="96" rx="48" fill="url(#saus)"/>
+    <path d="M212 282c120-17 268-17 384 2" fill="none" stroke="#E07B6E" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+    <path d="M212 330c120 17 268 17 384-2" fill="none" stroke="#6F1A19" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+    <path d="M560 254l58 52-58 52" fill="none" stroke="#7C1D1B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="rotate(18 560 180)">
+    <rect x="500" y="140" width="160" height="72" rx="36" fill="#B5503F"/>
+    <path d="M524 162c44-8 88-8 118 2" fill="none" stroke="#E7A08F" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <circle cx="220" cy="470" r="52" fill="#C88B6A"/>
+  <circle cx="220" cy="470" r="30" fill="#E9BFA2"/>
+  <circle cx="220" cy="470" r="12" fill="#A15F42"/>
+</svg>

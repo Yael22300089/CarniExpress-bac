@@ -1,18 +1,20 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
 .vs/
 bin/
 obj/
+publish/
 *.user
 *.suo
-=======
-=======
->>>>>>> respaldo-backend-hu28
-bin/
-obj/
-appsettings.Development.json
+*.db
+*.db-shm
+*.db-wal
 .env
-<<<<<<< HEAD
->>>>>>> 352c8e8 (actualizacion de todo el back)
-=======
->>>>>>> respaldo-backend-hu28
+.env.*
+!.env.example
+frontend/node_modules/
+frontend/dist/
+frontend/dev-dist/
+frontend/*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
+.vercel/
+appsettings.*.local.json
