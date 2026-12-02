@@ -15,7 +15,8 @@ builder.Services.AddDbContext<CarniDbContext>(o=>o.UseSqlServer(connection));
 builder.Services.AddScoped<IPasswordHasher<Usuario>,PasswordHasher<Usuario>>();builder.Services.AddScoped<JwtService>();
 var key=builder.Configuration["Jwt:Key"]??throw new InvalidOperationException("Configura Jwt:Key con user-secrets o variables de entorno");
 if(Encoding.UTF8.GetByteCount(key)<32)throw new InvalidOperationException("Jwt:Key requiere al menos 32 bytes");
-builder.Services.AddCors(o=>o.AddPolicy("React",p=>p.WithOrigins("http://localhost:5173").AllowAnyHeader().AllowAnyMethod()));
+var origins=(builder.Configuration["Cors:Origins"]??"http://localhost:5173").Split(',',StringSplitOptions.RemoveEmptyEntries|StringSplitOptions.TrimEntries);
+builder.Services.AddCors(o=>o.AddPolicy("React",p=>p.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod()));
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(o=>{
  o.TokenValidationParameters=new TokenValidationParameters{ValidateIssuer=true,ValidIssuer=builder.Configuration["Jwt:Issuer"],ValidateAudience=true,ValidAudience=builder.Configuration["Jwt:Audience"],ValidateLifetime=true,ValidateIssuerSigningKey=true,IssuerSigningKey=new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key)),ClockSkew=TimeSpan.Zero,NameClaimType=System.Security.Claims.ClaimTypes.NameIdentifier,RoleClaimType=System.Security.Claims.ClaimTypes.Role};
  o.Events=new JwtBearerEvents{OnTokenValidated=async ctx=>{
