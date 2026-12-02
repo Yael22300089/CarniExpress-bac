@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Corte de cerdo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF1F2"/>
+      <stop offset="1" stop-color="#FFD9DE"/>
+    </linearGradient>
+    <linearGradient id="meat" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#F3A0A8"/>
+      <stop offset="1" stop-color="#D97381"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="650" cy="140" r="130" fill="#FFC9D0" opacity=".65"/>
+  <circle cx="140" cy="470" r="120" fill="#FFC9D0" opacity=".5"/>
+  <path d="M206 292c6-58 62-96 130-92 70 4 132 44 152 100 14 40 2 86-34 108-40 24-96 30-146 18-52-12-96-44-104-88-2-16-2-32 2-46z" fill="url(#meat)"/>
+  <path d="M206 300c70-20 152-18 218 8 30 12 52 28 66 48" fill="none" stroke="#FFD9DC" stroke-width="18" stroke-linecap="round"/>
+  <path d="M268 232c42-14 96-10 132 10" fill="none" stroke="#FFD9DC" stroke-width="14" stroke-linecap="round"/>
+  <path d="M284 388c40 10 88 10 128-2" fill="none" stroke="#FFD9DC" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="470" cy="260" r="34" fill="#FFEDEF" opacity=".9"/>
+  <path d="M158 340c-24 6-40 26-40 50" fill="none" stroke="#E9A3AB" stroke-width="12" stroke-linecap="round"/>
+</svg>

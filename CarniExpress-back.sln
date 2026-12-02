@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.13.35931.197 d17.13
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CarniExpress-back", "CarniExpress-back\CarniExpress-back.csproj", "{033ADC36-462C-488D-8E03-C00E2DB542FF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CarniExpress.Auth", "CarniExpress.Auth.csproj", "{033ADC36-462C-488D-8E03-C00E2DB542FF}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
