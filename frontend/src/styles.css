@@ -2805,6 +2805,86 @@ a.inline-detail:hover {
   min-width: 120px;
 }
 
+.delivery-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.delivery-address svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--brand);
+}
+
+.delivery-address-big {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 15px;
+  padding: 13px 14px;
+  border: 1px dashed #e2c8bc;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.delivery-address-big svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--brand);
+}
+
+.delivery-note {
+  margin-top: 11px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.delivery-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 13px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface-2);
+  cursor: pointer;
+}
+
+.check-row input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--brand);
+  flex-shrink: 0;
+}
+
+.check-row > span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.check-row strong {
+  font-size: 0.88rem;
+}
+
+.check-row > span > span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
 .shift-banner {
   display: flex;
   align-items: center;

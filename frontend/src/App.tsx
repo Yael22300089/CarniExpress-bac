@@ -6,6 +6,8 @@ import { rutaInicio } from './lib/roles'
 import { Carrito } from './pages/Carrito'
 import { Catalogo } from './pages/Catalogo'
 import { Checkout } from './pages/Checkout'
+import { EntregaDetalle } from './pages/EntregaDetalle'
+import { Entregas } from './pages/Entregas'
 import { Login } from './pages/Login'
 import { NoEncontrada } from './pages/NoEncontrada'
 import { Panel } from './pages/Panel'
@@ -13,7 +15,6 @@ import { PedidoDetalle } from './pages/PedidoDetalle'
 import { PedidoExito } from './pages/PedidoExito'
 import { Pedidos } from './pages/Pedidos'
 import { Perfil } from './pages/Perfil'
-import { Placeholder } from './pages/Placeholder'
 import { Registro } from './pages/Registro'
 
 function Inicio() {
@@ -103,11 +104,7 @@ export default function App() {
           path="/entregas"
           element={
             <RutaProtegida roles={['REPARTIDOR']}>
-              <Placeholder
-                titulo="Mis entregas"
-                descripcion="Aquí el repartidor verá sus entregas asignadas, podrá llamar al cliente y abrir la ruta."
-                sprint="Sprint 8"
-              />
+              <Entregas />
             </RutaProtegida>
           }
         />
@@ -116,11 +113,7 @@ export default function App() {
           path="/entregas/:id"
           element={
             <RutaProtegida roles={['REPARTIDOR']}>
-              <Placeholder
-                titulo="Detalle de entrega"
-                descripcion="Aquí el repartidor confirmará la entrega y el cobro del pedido."
-                sprint="Sprint 8"
-              />
+              <EntregaDetalle />
             </RutaProtegida>
           }
         />
