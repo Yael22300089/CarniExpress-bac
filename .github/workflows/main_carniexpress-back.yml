@@ -24,10 +24,10 @@ jobs:
           dotnet-version: '9.x'
 
       - name: Build with dotnet
-  run: dotnet build CarniExpress.Auth.csproj --configuration Release
+        run: dotnet build --configuration Release
 
       - name: dotnet publish
-  run: dotnet publish CarniExpress.Auth.csproj -c Release -o "${{env.DOTNET_ROOT}}/myapp"
+        run: dotnet publish -c Release -o "${{env.DOTNET_ROOT}}/myapp"
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
@@ -51,9 +51,9 @@ jobs:
       - name: Login to Azure
         uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_7BEA61ADD91B475CB26DA15C7EE01F7F }}
-          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_4D645E74893F42E3A4FAB0BA6D930196 }}
-          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_29C370D15C85408CB1699D0822A8B996 }}
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_10D5BB06905E42C5B521B158E277A249 }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_46E2DC11FFBF4E51A0B1B2275AE9647B }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_DCDC5E2D929546E8BC2E64A04225CC96 }}
 
       - name: Deploy to Azure Web App
         id: deploy-to-webapp
