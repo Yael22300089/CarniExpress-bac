@@ -2523,6 +2523,106 @@ a.inline-detail:hover {
   flex-wrap: wrap;
 }
 
+.stat-card {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.16s, box-shadow 0.16s;
+}
+
+.stat-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.stat-card.activo {
+  box-shadow: 0 0 0 2px rgba(179, 18, 23, 0.14);
+}
+
+.panel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel-results {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.panel-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgba(25, 132, 79, 0.15);
+  animation: latido 1.6s ease-in-out infinite;
+}
+
+.panel-empty {
+  border: 0;
+  background: transparent;
+  padding: 30px 20px;
+}
+
+.data-table .num {
+  text-align: right;
+}
+
+.table-folio {
+  display: block;
+  font-weight: 800;
+}
+
+.table-strong {
+  display: block;
+  font-weight: 600;
+}
+
+.table-sub {
+  display: block;
+  max-width: 220px;
+  margin-top: 2px;
+  overflow: hidden;
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table-nowrap {
+  white-space: nowrap;
+}
+
+.table-pay {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+}
+
+.data-table .badge {
+  margin-left: 6px;
+}
+
+.table-total {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 /* ============================================================
    Drawer / panel lateral (Sprint 7)
    ============================================================ */

@@ -8,6 +8,7 @@ import { Catalogo } from './pages/Catalogo'
 import { Checkout } from './pages/Checkout'
 import { Login } from './pages/Login'
 import { NoEncontrada } from './pages/NoEncontrada'
+import { Panel } from './pages/Panel'
 import { PedidoDetalle } from './pages/PedidoDetalle'
 import { PedidoExito } from './pages/PedidoExito'
 import { Pedidos } from './pages/Pedidos'
@@ -93,11 +94,7 @@ export default function App() {
           path="/panel"
           element={
             <RutaProtegida roles={['EMPLEADO', 'ADMIN']}>
-              <Placeholder
-                titulo="Panel de pedidos"
-                descripcion="Aquí el personal verá los pedidos entrantes, contadores y filtros por estado."
-                sprint="Sprint 6"
-              />
+              <Panel />
             </RutaProtegida>
           }
         />
