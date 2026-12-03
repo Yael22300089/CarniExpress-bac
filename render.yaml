@@ -1,0 +1,42 @@
+# ============================================================
+# Render Blueprint · CarniExpress API
+# ============================================================
+# 1. Sube el repositorio a GitHub.
+# 2. En Render: New + > Blueprint y selecciona el repositorio.
+# 3. Captura los valores marcados con sync: false:
+#    - ConnectionStrings__CarniExpress  (cadena de Neon/PostgreSQL)
+#    - Vapid__PublicKey / Vapid__PrivateKey (claves VAPID de producción)
+#    - Cors__Origins (URL de Vercel, por ejemplo https://carniexpress.vercel.app)
+# 4. Render construye el Dockerfile y publica /health como health check.
+# ============================================================
+
+services:
+  - type: web
+    name: carniexpress-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: Jwt__Key
+        generateValue: true
+      - key: Jwt__Issuer
+        value: CarniExpress
+      - key: Jwt__Audience
+        value: CarniExpress-Frontend
+      - key: Jwt__Minutes
+        value: "480"
+      - key: ConnectionStrings__CarniExpress
+        sync: false
+      - key: Vapid__Subject
+        value: mailto:admin@carniexpress.com
+      - key: Vapid__PublicKey
+        sync: false
+      - key: Vapid__PrivateKey
+        sync: false
+      - key: Cors__Origins
+        sync: false
