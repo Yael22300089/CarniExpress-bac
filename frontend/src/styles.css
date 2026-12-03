@@ -2197,6 +2197,227 @@ code {
 }
 
 /* ============================================================
+   Confirmación, historial y avisos (Sprint 5)
+   ============================================================ */
+
+.success-wrap {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.success-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 38px 30px;
+}
+
+.success-card h1 {
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 2px 0 4px;
+}
+
+.success-card .page-sub {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.success-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--green-soft);
+  color: var(--green);
+  box-shadow: 0 0 0 10px rgba(25, 132, 79, 0.08);
+  animation: latido 1.6s ease-in-out infinite;
+}
+
+.folio-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 32px;
+  border: 1px dashed #e2c8bc;
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+
+.folio-box > span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.folio-box strong {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.success-data {
+  width: 100%;
+  text-align: left;
+  margin-top: 2px;
+}
+
+.success-total {
+  color: var(--brand);
+  font-weight: 800;
+}
+
+.success-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.notify-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-wrap: wrap;
+  padding: 15px 17px;
+  border-radius: var(--radius-lg);
+  border: 1px solid #f3d9a5;
+  background: var(--gold-soft);
+}
+
+.notify-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  color: #9a5b00;
+  flex-shrink: 0;
+}
+
+.notify-text {
+  flex: 1;
+  min-width: 190px;
+}
+
+.notify-text strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.notify-text p {
+  font-size: 0.78rem;
+  color: #8a5200;
+  margin-top: 2px;
+}
+
+.notify-card.activa {
+  background: var(--green-soft);
+  border-color: #bfe8d1;
+}
+
+.notify-card.activa .notify-icon {
+  color: var(--green);
+}
+
+.notify-card.activa .notify-text p {
+  color: #126b43;
+}
+
+.notify-card.inactiva {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+.notify-card.inactiva .notify-icon {
+  color: var(--muted);
+}
+
+.notify-card.inactiva .notify-text p {
+  color: var(--muted);
+}
+
+.order-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.order-link-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.order-count {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.timeline-time {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.inline-detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+a.inline-detail {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+a.inline-detail:hover {
+  text-decoration: underline;
+}
+
+.order-total-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px dashed var(--border);
+  margin-top: 14px;
+  padding-top: 13px;
+}
+
+.order-total-box span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.order-total-box strong {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.alert-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ============================================================
    Panel del empleado (Sprints 6 y 7)
    ============================================================ */
 

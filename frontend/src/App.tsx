@@ -8,6 +8,9 @@ import { Catalogo } from './pages/Catalogo'
 import { Checkout } from './pages/Checkout'
 import { Login } from './pages/Login'
 import { NoEncontrada } from './pages/NoEncontrada'
+import { PedidoDetalle } from './pages/PedidoDetalle'
+import { PedidoExito } from './pages/PedidoExito'
+import { Pedidos } from './pages/Pedidos'
 import { Perfil } from './pages/Perfil'
 import { Placeholder } from './pages/Placeholder'
 import { Registro } from './pages/Registro'
@@ -63,11 +66,7 @@ export default function App() {
           path="/pedidos"
           element={
             <RutaProtegida roles={['CLIENTE']}>
-              <Placeholder
-                titulo="Mis pedidos"
-                descripcion="Aquí verás tus pedidos y el avance en la línea de tiempo de 4 etapas."
-                sprint="Sprint 5"
-              />
+              <Pedidos />
             </RutaProtegida>
           }
         />
@@ -76,11 +75,7 @@ export default function App() {
           path="/pedidos/:id"
           element={
             <RutaProtegida roles={['CLIENTE']}>
-              <Placeholder
-                titulo="Seguimiento del pedido"
-                descripcion="Aquí consultarás el detalle, el folio y el estado de tu pedido en tiempo real."
-                sprint="Sprint 5"
-              />
+              <PedidoDetalle />
             </RutaProtegida>
           }
         />
@@ -89,11 +84,7 @@ export default function App() {
           path="/pedido/:id/exito"
           element={
             <RutaProtegida roles={['CLIENTE']}>
-              <Placeholder
-                titulo="Pedido confirmado"
-                descripcion="Aquí verás la confirmación con tu folio único y el acceso al seguimiento."
-                sprint="Sprint 5"
-              />
+              <PedidoExito />
             </RutaProtegida>
           }
         />
