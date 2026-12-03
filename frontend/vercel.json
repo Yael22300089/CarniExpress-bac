@@ -6,7 +6,7 @@
   "installCommand": "npm ci",
   "rewrites": [
     {
-      "source": "/((?!assets/|productos/|icons/).*)",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ],
