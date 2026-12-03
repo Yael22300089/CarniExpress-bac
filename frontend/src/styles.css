@@ -2667,6 +2667,109 @@ a.inline-detail:hover {
   gap: 18px;
 }
 
+.drawer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.drawer-section + .drawer-section {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+
+.drawer-section h3 {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.drawer-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.drawer-payment {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.drawer-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.drawer-current {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.drawer-current strong {
+  color: var(--ink);
+}
+
+.drawer-field-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.drawer-field-row .field {
+  flex: 1;
+  min-width: 180px;
+}
+
+.drawer-field-row > .btn {
+  flex-shrink: 0;
+}
+
+.drawer-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.drawer-actions .btn {
+  flex: 1;
+  min-width: 150px;
+}
+
+.drawer-hint {
+  padding: 8px 10px;
+  border: 1px solid #f3d9a5;
+  border-radius: 9px;
+  background: var(--gold-soft);
+  color: #8a5200;
+  font-size: 0.78rem;
+}
+
+.drawer-items {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.drawer-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.85rem;
+}
+
+.drawer-item span {
+  color: var(--muted);
+}
+
 @keyframes deslizar {
   from {
     transform: translateX(40px);
