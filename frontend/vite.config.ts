@@ -8,6 +8,9 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['logo.svg', 'icons/*.png'],
+      workbox: {
+        importScripts: ['push-sw.js']
+      },
       manifest: {
         name: 'CarniExpress',
         short_name: 'CarniExpress',
