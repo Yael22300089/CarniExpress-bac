@@ -139,7 +139,8 @@ export function PedidoDetalle() {
             <p>
               {pedido.entregadoUtc
                 ? `Entregado el ${formatearFechaHora(pedido.entregadoUtc)}`
-                : 'Tu pedido fue entregado'}. ¡Gracias por tu compra!
+                : 'Tu pedido fue entregado'}{' '}
+              · ¡Gracias por tu compra!
             </p>
           </div>
         </div>
