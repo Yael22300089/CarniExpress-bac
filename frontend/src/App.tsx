@@ -1,0 +1,126 @@
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { Layout } from './components/Layout'
+import { RutaProtegida } from './components/RutaProtegida'
+import { useAuth } from './context/AuthContext'
+import { rutaInicio } from './lib/roles'
+import { Carrito } from './pages/Carrito'
+import { Catalogo } from './pages/Catalogo'
+import { Checkout } from './pages/Checkout'
+import { EntregaDetalle } from './pages/EntregaDetalle'
+import { Entregas } from './pages/Entregas'
+import { Login } from './pages/Login'
+import { NoEncontrada } from './pages/NoEncontrada'
+import { Panel } from './pages/Panel'
+import { PedidoDetalle } from './pages/PedidoDetalle'
+import { PedidoExito } from './pages/PedidoExito'
+import { Pedidos } from './pages/Pedidos'
+import { Perfil } from './pages/Perfil'
+import { Registro } from './pages/Registro'
+
+function Inicio() {
+  const { usuario } = useAuth()
+  return <Navigate to={usuario ? rutaInicio(usuario.rol) : '/login'} replace />
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/registro" element={<Registro />} />
+
+      <Route
+        element={
+          <RutaProtegida>
+            <Layout />
+          </RutaProtegida>
+        }
+      >
+        <Route path="/" element={<Inicio />} />
+
+        <Route
+          path="/catalogo"
+          element={
+            <RutaProtegida roles={['CLIENTE']}>
+              <Catalogo />
+            </RutaProtegida>
+          }
+        />
+
+        <Route
+          path="/carrito"
+          element={
+            <RutaProtegida roles={['CLIENTE']}>
+              <Carrito />
+            </RutaProtegida>
+          }
+        />
+
+        <Route
+          path="/checkout"
+          element={
+            <RutaProtegida roles={['CLIENTE']}>
+              <Checkout />
+            </RutaProtegida>
+          }
+        />
+
+        <Route
+          path="/pedidos"
+          element={
+            <RutaProtegida roles={['CLIENTE']}>
+              <Pedidos />
+            </RutaProtegida>
+          }
+        />
+
+        <Route
+          path="/pedidos/:id"
+          element={
+            <RutaProtegida roles={['CLIENTE']}>
+              <PedidoDetalle />
+            </RutaProtegida>
+          }
+        />
+
+        <Route
+          path="/pedido/:id/exito"
+          element={
+            <RutaProtegida roles={['CLIENTE']}>
+              <PedidoExito />
+            </RutaProtegida>
+          }
+        />
+
+        <Route
+          path="/panel"
+          element={
+            <RutaProtegida roles={['EMPLEADO', 'ADMIN']}>
+              <Panel />
+            </RutaProtegida>
+          }
+        />
+
+        <Route
+          path="/entregas"
+          element={
+            <RutaProtegida roles={['REPARTIDOR']}>
+              <Entregas />
+            </RutaProtegida>
+          }
+        />
+
+        <Route
+          path="/entregas/:id"
+          element={
+            <RutaProtegida roles={['REPARTIDOR']}>
+              <EntregaDetalle />
+            </RutaProtegida>
+          }
+        />
+
+        <Route path="/perfil" element={<Perfil />} />
+        <Route path="*" element={<NoEncontrada />} />
+      </Route>
+    </Routes>
+  )
+}

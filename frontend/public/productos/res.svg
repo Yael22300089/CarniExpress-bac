@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Corte de res">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF4EF"/>
+      <stop offset="1" stop-color="#FFE3D7"/>
+    </linearGradient>
+    <linearGradient id="meat" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#D2453D"/>
+      <stop offset="1" stop-color="#A11F22"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="640" cy="120" r="150" fill="#FFD2C2" opacity=".55"/>
+  <circle cx="130" cy="500" r="110" fill="#FFD2C2" opacity=".45"/>
+  <path d="M178 296c-6-56 40-100 106-108 80-9 168 2 216 52 42 44 48 118 6 163-34 36-88 55-140 63-58 9-118 3-152-36-29-34-31-88-36-134z" fill="url(#meat)"/>
+  <path d="M176 300c60-26 148-34 224-16" fill="none" stroke="#F4A79B" stroke-width="20" stroke-linecap="round"/>
+  <path d="M244 382c62-10 130-6 184 10" fill="none" stroke="#F4A79B" stroke-width="16" stroke-linecap="round"/>
+  <path d="M282 220c38-12 84-14 122-6" fill="none" stroke="#F4A79B" stroke-width="14" stroke-linecap="round"/>
+  <path d="M520 236c26 26 26 74-4 104" fill="none" stroke="#C95B4F" stroke-width="12" stroke-linecap="round"/>
+  <path d="M560 330l84 46c10 6 10 20-2 24l-46 16c-12 4-24-6-22-18l14-64c2-10-14-14-20-6l-38 50" fill="#F7E9DC" opacity=".9"/>
+</svg>
